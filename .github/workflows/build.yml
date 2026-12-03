@@ -22,9 +22,9 @@ jobs:
           ./scripts/feeds install -a
           sed -i 's/^# CONFIG_MIPS_FP_SUPPORT is not set/CONFIG_MIPS_FP_SUPPORT=y/' target/linux/generic/config-6.6
           grep -q '^CONFIG_MIPS_FP_SUPPORT=y' target/linux/generic/config-6.6
-          printf '%s\n'             'CONFIG_TARGET_ramips=y'             'CONFIG_TARGET_ramips_mt76x8=y'             'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl-mr3020-v3=y'             'CONFIG_PACKAGE_kmod-usb-printer=y'             'CONFIG_PACKAGE_kmod-usb-storage=y'             'CONFIG_PACKAGE_p910nd=y' > .config
+          printf '%s\n'             'CONFIG_TARGET_ramips=y'             'CONFIG_TARGET_ramips_mt76x8=y'             'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl_mr3020_v3=y'             'CONFIG_PACKAGE_kmod-usb-printer=y'             'CONFIG_PACKAGE_kmod-usb-storage=y'             'CONFIG_PACKAGE_p910nd=y' > .config
           make defconfig
-          grep -q 'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl-mr3020-v3=y' .config
+          grep -q 'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl_mr3020_v3=y' .config
           mkdir -p files/etc/uci-defaults
           echo 'IyEvYmluL3NoCiMg0J/QtdGA0LLRi9C5INC30LDQv9GD0YHQuiDQv9C+0YHQu9C1INC/0YDQvtGI0LjQstC60Lg6INCy0L7RgdGB0YLQsNC90L7QstC40YLRjCDRgdC10YLQtdCy0YPRjiDQutC+0L3RhNC40LPRg9GA0LDRhtC40Y4g0LjQtyDQsdGN0LrQsNC/0LAg0L3QsCDRhNC70LXRiNC60LUKZm9yIGkgaW4gJChzZXEgMSAzMCk7IGRvIFsgLWIgL2Rldi9zZGExIF0gJiYgYnJlYWs7IHNsZWVwIDE7IGRvbmUKWyAtYiAvZGV2L3NkYTEgXSB8fCBleGl0IDEKbWtkaXIgLXAgL21udC9zZGExCm1vdW50IC10IGV4dDQgLW8gcm8gL2Rldi9zZGExIC9tbnQvc2RhMSB8fCBleGl0IDEKdGFyIC14emYgL21udC9zZGExL3Jlc3RvcmUvYmFja3VwLnRhci5neiAtQyAvIFwKICBldGMvY29uZmlnL25ldHdvcmsgZXRjL2NvbmZpZy93aXJlbGVzcyBldGMvY29uZmlnL2ZpcmV3YWxsIFwKICBldGMvY29uZmlnL2Ryb3BiZWFyIGV0Yy9jb25maWcvZnN0YWIgZXRjL2Ryb3BiZWFyL2F1dGhvcml6ZWRfa2V5cyB8fCB7IHVtb3VudCAvbW50L3NkYTE7IGV4aXQgMTsgfQp1bW91bnQgL21udC9zZGExCnN5bmMKZXhpdCAwCg==' | base64 -d > files/etc/uci-defaults/99-restore
           chmod +x files/etc/uci-defaults/99-restore
