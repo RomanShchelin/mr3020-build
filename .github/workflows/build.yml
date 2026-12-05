@@ -28,7 +28,7 @@ jobs:
           ./scripts/feeds install -a
           sed -i 's/^# CONFIG_MIPS_FP_SUPPORT is not set/CONFIG_MIPS_FP_SUPPORT=y/' target/linux/generic/config-6.6
           grep -q '^CONFIG_MIPS_FP_SUPPORT=y' target/linux/generic/config-6.6
-          printf '%s\n'             'CONFIG_TARGET_ramips=y'             'CONFIG_TARGET_ramips_mt76x8=y'             'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl-mr3020-v3=y'             'CONFIG_PACKAGE_kmod-usb-printer=y'             'CONFIG_PACKAGE_kmod-usb-storage=y' 'CONFIG_PACKAGE_kmod-fs-ext4=y' 'CONFIG_PACKAGE_e2fsprogs=y' 'CONFIG_PACKAGE_p910nd=y' > .config
+          printf '%s\n'             'CONFIG_TARGET_ramips=y'             'CONFIG_TARGET_ramips_mt76x8=y'             'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl-mr3020-v3=y'             'CONFIG_PACKAGE_kmod-usb-printer=y'             'CONFIG_PACKAGE_kmod-usb-storage=y' 'CONFIG_PACKAGE_kmod-fs-ext4=y' 'CONFIG_PACKAGE_e2fsprogs=y' 'CONFIG_KERNEL_SWAP=y'             'CONFIG_PACKAGE_p910nd=y' > .config
           make defconfig || make defconfig FORCE=1
           if ! grep -q 'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl-mr3020-v3=y' .config; then
             echo '--- device symbol check failed, available symbols:'
