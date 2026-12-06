@@ -29,7 +29,11 @@ jobs:
           sed -i 's/^# CONFIG_MIPS_FP_SUPPORT is not set/CONFIG_MIPS_FP_SUPPORT=y/' target/linux/generic/config-6.6
           grep -q '^CONFIG_MIPS_FP_SUPPORT=y' target/linux/generic/config-6.6
           printf '%s\n'             'CONFIG_TARGET_ramips=y'             'CONFIG_TARGET_ramips_mt76x8=y'             'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl-mr3020-v3=y'             'CONFIG_PACKAGE_kmod-usb-printer=y'             'CONFIG_PACKAGE_kmod-usb-storage=y' 'CONFIG_PACKAGE_kmod-fs-ext4=y' 'CONFIG_PACKAGE_kmod-fs-vfat=y' 'CONFIG_PACKAGE_e2fsprogs=y' 'CONFIG_KERNEL_SWAP=y'             'CONFIG_PACKAGE_p910nd=y' > .config
+          echo 'CONFIG_SWAP=y' >> target/linux/ramips/config-6.6
           make defconfig || make defconfig FORCE=1
+          grep -q '^CONFIG_KERNEL_SWAP=y' .config || { echo 'FAIL: KERNEL_SWAP lost'; exit 1; }
+          grep -q '^CONFIG_PACKAGE_kmod-fs-vfat=y' .config || { echo 'FAIL: vfat lost'; exit 1; }
+          grep -q '^CONFIG_PACKAGE_kmod-fs-ext4=y' .config || { echo 'FAIL: ext4 lost'; exit 1; }
           if ! grep -q 'CONFIG_TARGET_ramips_mt76x8_DEVICE_tplink_tl-mr3020-v3=y' .config; then
             echo '--- device symbol check failed, available symbols:'
             grep -o 'CONFIG_TARGET_ramips_mt76x8_DEVICE_[^=]*' .config | head -30
@@ -41,7 +45,9 @@ jobs:
         run: make -j"$(nproc)" || make -j"$(nproc)" FORCE=1
 
       - name: Verify kernel has FPU emulation
-        run: grep -hE 'MIPS_FP_SUPPORT|^CONFIG_SWAP=y' openwrt/build_dir/target-*/linux-ramips_mt76x8/linux-*/.config
+        run: |
+          grep -h '^CONFIG_SWAP=y' openwrt/build_dir/target-*/linux-ramips_mt76x8/linux-*/.config
+          grep -h 'CONFIG_MIPS_FP_SUPPORT=y' openwrt/build_dir/target-*/linux-ramips_mt76x8/linux-*/.config
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
